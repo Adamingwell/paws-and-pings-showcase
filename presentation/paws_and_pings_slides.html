@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paws & Pings: Final Project Showcase</title>
+  <style>
+    :root {
+      --primary: #1E293B;
+      --accent: #2563EB;
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #059669;
+      --red: #DC2626;
+      --purple: #7C3AED;
+      --amber: #D97706;
+    }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #0F172A;
+      color: var(--text);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    /* Full Viewport Container: Scales to 100% of the active window or screen */
+    .presentation-container {
+      width: 100vw;
+      height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 3vw 5vw;
+      flex-direction: column;
+      justify-content: space-between;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: var(--bg);
+    }
+
+    .slide.active {
+      display: flex;
+      position: relative;
+    }
+
+    /* Dark Theme Slides (Opening & Closing) */
+    .slide.dark-theme { 
+      background: #0F172A; 
+      color: #F8FAFC; 
+    }
+    .slide.dark-theme .header-tag { 
+      background: #1E293B; 
+      color: #93C5FD; 
+      border-color: #334155; 
+    }
+    .slide.dark-theme .subheading { 
+      color: #94A3B8; 
+    }
+
+    .header-bar { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      margin-bottom: 12px; 
+    }
+
+    .header-tag { 
+      display: inline-block; 
+      padding: 6px 14px; 
+      background: #DBEAFE; 
+      color: #1E40AF; 
+      border-radius: 9999px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      text-transform: uppercase; 
+      letter-spacing: 0.05em; 
+      border: 1px solid #BFDBFE; 
+    }
+
+    .slide-number { 
+      font-size: 15px; 
+      font-weight: 600; 
+      color: var(--muted); 
+    }
+    
+    .title { 
+      font-size: clamp(26px, 3.2vw, 42px); 
+      font-weight: 800; 
+      color: inherit; 
+      margin-bottom: 6px; 
+      line-height: 1.2;
+    }
+
+    .subheading { 
+      font-size: clamp(14px, 1.4vw, 19px); 
+      color: var(--muted); 
+      margin-bottom: 16px; 
+    }
+
+    .content-area { 
+      flex: 1; 
+      display: flex; 
+      gap: 20px; 
+      align-items: stretch; 
+      min-height: 0; /* Prevents overflow clipping */
+    }
+
+    .grid-2 { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 24px; 
+      width: 100%; 
+      height: 100%; 
+    }
+
+    .grid-3 { 
+      display: grid; 
+      grid-template-columns: repeat(3, 1fr); 
+      gap: 20px; 
+      width: 100%; 
+      height: 100%; 
+    }
+
+    .grid-4 { 
+      display: grid; 
+      grid-template-columns: repeat(4, 1fr); 
+      gap: 16px; 
+      width: 100%; 
+      height: 100%; 
+    }
+
+    .card { 
+      background: var(--card-bg); 
+      border: 1px solid var(--border); 
+      border-radius: 14px; 
+      padding: clamp(16px, 2vw, 28px); 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06); 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: space-between; 
+    }
+
+    .card-title { 
+      font-size: clamp(17px, 1.6vw, 22px); 
+      font-weight: 700; 
+      margin-bottom: 8px; 
+      color: #0F172A; 
+    }
+
+    .card-desc { 
+      font-size: clamp(13px, 1.2vw, 16px); 
+      line-height: 1.5; 
+      color: #475569; 
+    }
+
+    .pill { 
+      display: inline-block; 
+      padding: 4px 10px; 
+      border-radius: 6px; 
+      font-size: 12px; 
+      font-weight: 700; 
+      width: fit-content; 
+      margin-bottom: 10px; 
+    }
+
+    .pill-green { background: #DCFCE7; color: var(--green); }
+    .pill-red { background: #FEE2E2; color: var(--red); }
+    .pill-purple { background: #F3E8FF; color: var(--purple); }
+    .pill-amber { background: #FEF3C7; color: var(--amber); }
+
+    .hero-stat { 
+      font-size: clamp(42px, 4.5vw, 68px); 
+      font-weight: 900; 
+      line-height: 1; 
+      margin: 10px 0; 
+    }
+
+    .stat-label { 
+      font-size: 13px; 
+      font-weight: 600; 
+      text-transform: uppercase; 
+      color: var(--muted); 
+    }
+
+    .footer-bar { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding-top: 14px; 
+      border-top: 1px solid var(--border); 
+      margin-top: 12px; 
+    }
+
+    .footer-note { 
+      font-size: 13px; 
+      color: var(--muted); 
+      font-style: italic; 
+    }
+
+    .nav-buttons { 
+      display: flex; 
+      gap: 10px; 
+    }
+
+    .nav-btn { 
+      background: #E2E8F0; 
+      border: none; 
+      padding: 10px 18px; 
+      border-radius: 8px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      cursor: pointer; 
+      transition: 0.2s; 
+      color: #1E293B; 
+    }
+
+    .nav-btn:hover { background: #CBD5E1; }
+    .slide.dark-theme .nav-btn { background: #334155; color: #F8FAFC; }
+    .slide.dark-theme .nav-btn:hover { background: #475569; }
+  </style>
+</head>
+<body>
+
+<div class="presentation-container" id="presentationContainer">
+
+  <!-- SLIDE 1: TITLE SCREEN -->
+  <div class="slide dark-theme active">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 00] Final IT Capstone Showcase</span>
+      <span class="slide-number">Slide 01 of 14</span>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+      <div style="font-size: 72px; margin-bottom: 12px;">🐾 & 📡</div>
+      <h1 class="title" style="font-size: clamp(34px, 4.2vw, 56px); margin-bottom: 12px;">Paws & Pings</h1>
+      <p class="subheading" style="font-size: clamp(16px, 1.8vw, 24px); max-width: 800px; margin-bottom: 30px;">
+        Automated Smart Pet Feeder & Intrusion Alert System
+      </p>
+      <div style="display: flex; gap: 14px;">
+        <span class="pill pill-green" style="font-size: 14px; padding: 8px 18px;">ESP32 Microcontroller</span>
+        <span class="pill pill-purple" style="font-size: 14px; padding: 8px 18px;">Ultrasonic Sound Sensor</span>
+        <span class="pill pill-amber" style="font-size: 14px; padding: 8px 18px;">MQTT Cloud Telemetry</span>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Target Duration: 5–7 Minutes • 100-Point Project Rubric</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 01] Phase 1: Proposal</span>
+      <span class="slide-number">Slide 02 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">The Problem: Dumb Bowls vs. Costly Gadgets</h2>
+      <p class="subheading">Pet health problems are rising, but current tech solutions are flawed.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-3">
+        <div class="card" style="border-top: 5px solid var(--red);">
+          <div>
+            <span class="pill pill-red">Free-Feeding Disaster</span>
+            <div class="card-title">Gravity Bowls</div>
+            <div class="card-desc">Dumping food in a bowl leads to uncontrolled grazing, feline obesity, and expensive veterinary bills.</div>
+          </div>
+          <div style="font-size: 14px; font-weight: 700; color: var(--red);">Result: Poor pet health</div>
+        </div>
+        <div class="card" style="border-top: 5px solid var(--amber);">
+          <div>
+            <span class="pill pill-amber">Subscription Traps</span>
+            <div class="card-title">Commercial Feeders</div>
+            <div class="card-desc">Cost $100 to $200 upfront and lock basic scheduling behind $5/month cloud app subscriptions.</div>
+          </div>
+          <div style="font-size: 14px; font-weight: 700; color: var(--amber);">Result: High cost & e-waste risk</div>
+        </div>
+        <div class="card" style="border-top: 5px solid var(--green);">
+          <div>
+            <span class="pill pill-green">Our Solution</span>
+            <div class="card-title">Paws & Pings</div>
+            <div class="card-desc">Automatic portion control, intrusion raid deterrence, and zero monthly fees using lightweight IoT hardware.</div>
+          </div>
+          <div style="font-size: 14px; font-weight: 700; color: var(--green);">Result: $0/month forever</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Clear problem statement & real-world necessity</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: WHO IS THIS FOR? -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 01] Phase 1: Audience</span>
+      <span class="slide-number">Slide 03 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">Who Is This For? (Target Users)</h2>
+      <p class="subheading">Designed for real users with concrete everyday operational needs.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size: 38px; margin-bottom: 8px;">🏠</div>
+          <div class="card-title">Pet Owners</div>
+          <div class="card-desc">Working professionals and shift workers who need reliable scheduled feeding without monthly subscriptions.</div>
+          <div style="margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--accent);">Portion control & peace of mind</div>
+        </div>
+        <div class="card">
+          <div style="font-size: 38px; margin-bottom: 8px;">🩺</div>
+          <div class="card-title">Veterinarians</div>
+          <div class="card-desc">Clinicians needing verifiable feeding and bowl-raid logs for animals on strict weight-management diets.</div>
+          <div style="margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--accent);">Objective compliance records</div>
+        </div>
+        <div class="card">
+          <div style="font-size: 38px; margin-bottom: 8px;">💻</div>
+          <div class="card-title">IT Students & Techs</div>
+          <div class="card-desc">Learners analyzing how physical sensors capture real-world data and push live telemetry to cloud dashboards.</div>
+          <div style="margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--accent);">Hands-on IoT architecture</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Clearly identifies who would use the system</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: HOW IOT THINKS -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 02] Core Concept</span>
+      <span class="slide-number">Slide 04 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">How IoT Thinks: Sense, Decide, Act</h2>
+      <p class="subheading">Every smart device in the world follows this three-step engine.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-3">
+        <div class="card" style="border-left: 7px solid var(--accent);">
+          <div class="pill pill-green">Step 1</div>
+          <div class="card-title">1. SENSE</div>
+          <div class="card-desc">The sensor continuously measures physical reality. It detects if an animal is standing within 10 cm of the bowl.</div>
+          <div style="margin-top: 16px; font-weight: 700; color: var(--accent);">HC-SR04 Sound Sensor</div>
+        </div>
+        <div class="card" style="border-left: 7px solid var(--purple);">
+          <div class="pill pill-purple">Step 2</div>
+          <div class="card-title">2. DECIDE</div>
+          <div class="card-desc">The local microcontroller checks its internal clock: Is it mealtime, a daytime raid, or quiet hours sleep mode?</div>
+          <div style="margin-top: 16px; font-weight: 700; color: var(--purple);">ESP32 Local Edge Logic</div>
+        </div>
+        <div class="card" style="border-left: 7px solid var(--green);">
+          <div class="pill pill-amber">Step 3</div>
+          <div class="card-title">3. ACT</div>
+          <div class="card-desc">The device physically acts: rotates the motor to drop kibble, sounds a daytime chirp, or sends a silent cloud alert.</div>
+          <div style="margin-top: 16px; font-weight: 700; color: var(--green);">Servo & Cloud Ping</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Explains an IT concept in plain English</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: HARDWARE SETUP -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 02] Phase 3: Hardware</span>
+      <span class="slide-number">Slide 05 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">The Hardware Setup: Brain, Eyes & Door</h2>
+      <p class="subheading">Simple, low-cost components wired together on a solderless breadboard.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill pill-green">$7.50</span>
+          <div class="card-title">The Brain: ESP32</div>
+          <div class="card-desc">Low-power microcontroller with built-in Wi-Fi and Bluetooth. Runs all decision rules locally on the chip.</div>
+          <div style="font-size: 14px; color: var(--muted); margin-top: 12px;">Power: Under 1 Watt</div>
+        </div>
+        <div class="card">
+          <span class="pill pill-green">$3.50</span>
+          <div class="card-title">The Eyes: HC-SR04</div>
+          <div class="card-desc">Ultrasonic acoustic transceiver. Fires 40 kHz sound waves to calculate distance based on echo return time.</div>
+          <div style="font-size: 14px; color: var(--muted); margin-top: 12px;">Trigger: Closer than 10 cm</div>
+        </div>
+        <div class="card">
+          <span class="pill pill-green">$4.00</span>
+          <div class="card-title">The Door: SG90 Servo</div>
+          <div class="card-desc">Micro motor actuator. Rotates a physical gate 90 degrees for 2.5 seconds to drop a 45-gram meal.</div>
+          <div style="font-size: 14px; color: var(--muted); margin-top: 12px;">Accuracy: Measured portion control</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Justifies hardware selection</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: ENGINEERING TRADEOFFS -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 03] Engineering Tradeoffs</span>
+      <span class="slide-number">Slide 06 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">Engineering Decisions: Sound vs. Camera</h2>
+      <p class="subheading">Why we selected an ultrasonic sensor over a video camera.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-2">
+        <div class="card" style="border: 2px solid var(--accent); background: #EFF6FF;">
+          <span class="pill pill-green">Our Choice</span>
+          <div class="card-title">Ultrasonic Sound Sensor ($3.50)</div>
+          <ul style="margin-left: 20px; font-size: 15px; line-height: 1.8; color: #1E293B;">
+            <li>Costs only $3.50 per unit</li>
+            <li>Works perfectly in pitch-black darkness</li>
+            <li>Zero indoor privacy concerns (no cameras in homes)</li>
+            <li>Requires almost zero processor power</li>
+          </ul>
+          <div style="margin-top: 15px; font-weight: 700; color: var(--green);">Simple, reliable & inexpensive</div>
+        </div>
+        <div class="card" style="background: #FFF1F2;">
+          <span class="pill pill-red">Rejected Alternative</span>
+          <div class="card-title">Camera with AI Vision ($40.00+)</div>
+          <ul style="margin-left: 20px; font-size: 15px; line-height: 1.8; color: #1E293B;">
+            <li>Drives unit hardware cost up by $40 to $60</li>
+            <li>Requires room lighting or costly infrared</li>
+            <li>Major consumer privacy pushback</li>
+            <li>Needs complex, power-hungry machine learning</li>
+          </ul>
+          <div style="margin-top: 15px; font-weight: 700; color: var(--red);">Engineering overkill for proximity</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Explains design choices, limitations, and tradeoffs</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: DATA PIPELINE -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 03] Phase 3: Artifact</span>
+      <span class="slide-number">Slide 07 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">The Complete System Data Pipeline</h2>
+      <p class="subheading">From cat whiskers to a phone notification in under two seconds.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-4">
+        <div class="card">
+          <div class="pill pill-green">1. Trigger</div>
+          <div class="card-title">Proximity</div>
+          <div class="card-desc">Cat steps within 10 cm of the bowl. Ultrasonic echo alerts the ESP32.</div>
+        </div>
+        <div class="card">
+          <div class="pill pill-purple">2. Brain</div>
+          <div class="card-title">Edge Logic</div>
+          <div class="card-desc">ESP32 checks internal clock: Is it mealtime, day raid, or quiet hours?</div>
+        </div>
+        <div class="card">
+          <div class="pill pill-amber">3. Cloud Ping</div>
+          <div class="card-title">Wi-Fi Packet</div>
+          <div class="card-desc">ESP32 transmits lightweight 1-word status packet to cloud message broker.</div>
+        </div>
+        <div class="card">
+          <div class="pill pill-green">4. Result</div>
+          <div class="card-title">Owner Alert</div>
+          <div class="card-desc">Owner phone receives alert and cloud dashboard records feeding history.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Clear, visible artifact explaining the system</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: 3-STATE FIRMWARE LOGIC -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 04] Core Showcase</span>
+      <span class="slide-number">Slide 08 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">Firmware Logic: The 3 Operating States</h2>
+      <p class="subheading">How our device responds differently depending on time of day.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-3">
+        <div class="card" style="border-top: 5px solid var(--green);">
+          <div>
+            <span class="pill pill-green">State 1: Mealtime</span>
+            <div class="card-title">7:00 AM Breakfast</div>
+            <div class="card-desc">Time matches schedule. Servo opens gate for 2.5s to dispense 45g. Green LED lights up.</div>
+          </div>
+          <div style="background: #F1F5F9; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 14px; color: var(--green); font-weight: 700;">
+            Packet: {"status": "FED"}
+          </div>
+        </div>
+        <div class="card" style="border-top: 5px solid var(--amber);">
+          <div>
+            <span class="pill pill-amber">State 2: Day Raid</span>
+            <div class="card-title">2:00 PM Snack Raid</div>
+            <div class="card-desc">Off-hours intrusion. Gate stays locked. 2.5 kHz audio chime deters pet. Red LED flashes.</div>
+          </div>
+          <div style="background: #F1F5F9; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 14px; color: var(--amber); font-weight: 700;">
+            Packet: {"status": "DAY_RAID"}
+          </div>
+        </div>
+        <div class="card" style="border-top: 5px solid var(--purple);">
+          <div>
+            <span class="pill pill-purple">State 3: Sleep Mode</span>
+            <div class="card-title">2:00 AM Night Raid</div>
+            <div class="card-desc">Quiet hours. Gate stays locked. <b>Buzzer is muted</b> to protect sleep. Silent telemetry logged.</div>
+          </div>
+          <div style="background: #F1F5F9; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 14px; color: var(--purple); font-weight: 700;">
+            Packet: {"status": "NIGHT_RAID"}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Demonstrates understanding using simple logic matrices</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: WHY SLEEP MODE MATTERS -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 04] Human-Centered IT</span>
+      <span class="slide-number">Slide 09 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">Human-Centered Design: Why Sleep Mode Matters</h2>
+      <p class="subheading">Good IT tech solves problems without disrupting human lives.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-2">
+        <div class="card">
+          <div class="pill pill-amber">Daytime Hours (6 AM – 10 PM)</div>
+          <div class="card-title">Active Behavioral Deterrence</div>
+          <div class="card-desc">During the day, hearing a gentle 2.5 kHz chime teaches the pet that investigating the bowl off-schedule will not yield food.</div>
+          <div style="margin-top: 16px; font-weight: 700; color: var(--amber);">Chime active • Household awake</div>
+        </div>
+        <div class="card" style="background: #FDF4FF; border: 2px solid var(--purple);">
+          <div class="pill pill-purple">Quiet Hours (10 PM – 6 AM)</div>
+          <div class="card-title">Zero Sleep Disturbance</div>
+          <div class="card-desc">If a pet walks by at 2:00 AM, sounding an alarm causes owners to unplug the device. Firmware automatically mutes the buzzer while still logging 100% of telemetry.</div>
+          <div style="margin-top: 16px; font-weight: 700; color: var(--purple);">Buzzer muted • Owner sleeps undisturbed</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Justifies engineering decisions based on user experience</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: PROTOTYPE BUDGET -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 05] Phase 2: Budget</span>
+      <span class="slide-number">Slide 10 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">Prototype Cost Breakdown: $246.00 Total</h2>
+      <p class="subheading">Realistic budgeting across 5 standard IT expense categories.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-2">
+        <div class="card" style="justify-content: center; align-items: center; text-align: center;">
+          <div class="stat-label">Total Student Prototype Cost</div>
+          <div class="hero-stat" style="color: var(--accent);">$246.00</div>
+          <div style="max-width: 340px; font-size: 15px; color: var(--muted); margin-top: 8px;">
+            Includes physical components, 3D printing, power adapter, and 8 hours of bench labor.
+          </div>
+        </div>
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px;">
+            <span>Hardware (Chip, Sensor, Servo)</span><strong>$28.50</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px;">
+            <span>Materials (3D-Printed Hopper)</span><strong>$15.00</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px;">
+            <span>Power (5V 2A Adapter & Cable)</span><strong>$8.00</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px;">
+            <span>Cloud Services (Free MQTT Tier)</span><strong>$0.00</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; color: var(--red); font-size: 15px;">
+            <span>Labor (8 hrs Assembly @ $25/hr)</span><strong>$200.00</strong>
+          </div>
+          <div style="background: #FEF2F2; padding: 10px; border-radius: 6px; margin-top: 10px; font-size: 13px; color: var(--red); font-weight: 700;">
+            Key IT Takeaway: Technician labor almost always costs more than computer chips.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Realistic costs across multiple categories with thoughtful reasoning</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: CONSUMER UNIT ECONOMICS -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 05] Commercial Economics</span>
+      <span class="slide-number">Slide 11 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">Factory Build Cost vs. Store Price</h2>
+      <p class="subheading">How prototype expenses scale down into mass manufacturing.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-label">Factory Build Cost</div>
+          <div class="hero-stat" style="color: var(--accent);">$22.50</div>
+          <div class="card-desc">Cost to build at a factory using mass-produced circuit boards and bulk molded plastic.</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Consumer Store Price</div>
+          <div class="hero-stat" style="color: var(--green);">$49.99</div>
+          <div class="card-desc">One-time store purchase with <b>$0 monthly fees forever</b>. Highly competitive for pet owners.</div>
+        </div>
+        <div class="card" style="background: #F0FDF4; border: 2px solid var(--green);">
+          <div class="stat-label">Year 1 Customer Savings</div>
+          <div class="hero-stat" style="color: var(--green);">$160+</div>
+          <div class="card-desc">Commercial feeders charge $150 + $5/month. Paws & Pings saves over $160 in year one alone.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Demonstrates professional financial reasoning</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: BEYOND CATS (ENTERPRISE IT) -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 06] Real-World Parallels</span>
+      <span class="slide-number">Slide 12 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">Beyond Cats: Real-World Enterprise IT</h2>
+      <p class="subheading">The exact same architecture runs modern commercial operations.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size: 38px; margin-bottom: 8px;">📦</div>
+          <div class="card-title">Warehouse Sorting Belts</div>
+          <div class="card-desc">Sensors scan arriving packages, mechanical arms divert boxes into delivery chutes, and inventory manifests update in the cloud.</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 10px;">Same sensor, motor, and cloud ping.</div>
+        </div>
+        <div class="card">
+          <div style="font-size: 38px; margin-bottom: 8px;">🏢</div>
+          <div class="card-title">Office Keycard Turnstiles</div>
+          <div class="card-desc">Badge readers unlock turnstiles for workers during the day and trigger silent security alerts after business hours.</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 10px;">Same day vs. night raid logic.</div>
+        </div>
+        <div class="card">
+          <div style="font-size: 38px; margin-bottom: 8px;">⚙️</div>
+          <div class="card-title">Factory Machine Monitors</div>
+          <div class="card-desc">Vibration sensors evaluate equipment thresholds locally to shut down assembly lines before a motor overheats.</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 10px;">Same local edge computing model.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Explains why the project matters in the real world</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: PROJECT REFLECTION -->
+  <div class="slide">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 06] Phase 4: Reflection</span>
+      <span class="slide-number">Slide 13 of 14</span>
+    </div>
+    <div>
+      <h2 class="title">Project Reflection (Rubric Requirements)</h2>
+      <p class="subheading">Direct evaluation of lessons learned and future technical additions.</p>
+    </div>
+    <div class="content-area">
+      <div class="grid-3">
+        <div class="card">
+          <div class="pill pill-green">What We Learned</div>
+          <div class="card-title">Offline Reliability</div>
+          <div class="card-desc">Devices must work without internet. By keeping the feeding clock on the local chip, the pet still gets fed even if home Wi-Fi drops.</div>
+        </div>
+        <div class="card">
+          <div class="pill pill-amber">Harder Than Expected</div>
+          <div class="card-title">Night Disturbance</div>
+          <div class="card-desc">Preventing 2:00 AM alarms was tough. We had to program automatic quiet hours so the buzzer never wakes up the household.</div>
+        </div>
+        <div class="card">
+          <div class="pill pill-purple">Future Improvements</div>
+          <div class="card-title">Scales & Collar Tags</div>
+          <div class="card-desc">With more time, we would add a food scale to weigh leftovers and RFID collar tags to tell two different cats apart.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Rubric Requirement: Specific reflection answering all 3 rubric questions</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14: CONCLUSION & QA -->
+  <div class="slide dark-theme">
+    <div class="header-bar">
+      <span class="header-tag">[Minute 07] Showcase Conclusion</span>
+      <span class="slide-number">Slide 14 of 14</span>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+      <div style="font-size: 60px; margin-bottom: 12px;">✅</div>
+      <h1 class="title" style="font-size: clamp(32px, 3.8vw, 48px); margin-bottom: 16px;">Questions & Discussion</h1>
+      <p class="subheading" style="font-size: clamp(16px, 1.8vw, 22px); max-width: 700px; margin-bottom: 30px;">
+        “Simple sensors. Smart local rules. Zero subscriptions.”
+      </p>
+      <div style="background: #1E293B; border: 1px solid #334155; padding: 18px 32px; border-radius: 12px; font-size: 16px; color: #94A3B8;">
+        Ready for technical, financial, and architectural questions from the instructor and guests.
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-note">Paws & Pings IoT Showcase • Final Score Goal: 100/100</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="nav-btn" onclick="prevSlide()">❮ Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Restart ↺</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+
+  function showSlide(index) {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (index + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }
+
+  function nextSlide() { showSlide(currentSlide + 1); }
+  function prevSlide() { showSlide(currentSlide - 1); }
+
+  function toggleFullScreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        console.log(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+  }
+
+  // Keyboard Navigation: Arrow Keys, Spacebar, and F key for Fullscreen
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      nextSlide();
+    } else if (e.key === 'ArrowLeft') {
+      prevSlide();
+    } else if (e.key === 'f' || e.key === 'F') {
+      toggleFullScreen();
+    }
+  });
+</script>
+
+</body>
+</html>

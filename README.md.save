@@ -1,0 +1,64 @@
+
+# 🐾 Paws & Pings: Automated Smart Pet Feeder & Intrusion Detection System
+
+[![Course-IT Pathway Capstone](https://img.shields.io/badge/Course-IT%20Pathway%20Capstone-blue)](#)
+[![Hardware-ESP32](https://img.shields.io/badge/Hardware-ESP32%20Microcontroller-green)](#)
+[![Protocol-MQTT](https://img.shields.io/badge/Protocol-MQTT-orange)](#)
+[![Status-Showcase%20Ready](https://img.shields.io/badge/Status-Showcase%20Ready-brightgreen)](#)
+
+> **Final Project Showcase: Propose • Build • Explain**  
+> An Internet of Things (IoT) prototype demonstrating edge computing, scheduled mechanical portioning, multi-mode behavioral deterrence, and lightweight cloud telemetry.
+
+---
+
+## 📋 Executive Summary
+
+Traditional gravity pet feeders allow continuous free-feeding, contributing directly to pet obesity, feline diabetes, and gastrointestinal issues. While commercial smart feeders address scheduling, they routinely cost upwards of $150 and frequently wall off basic meal programming behind recurring $5/month cloud subscriptions. Furthermore, proprietary units risk becoming non-functional e-waste if the manufacturer decommissions its cloud infrastructure.
+
+**Paws & Pings** delivers an open, cost-effective IoT solution combining an ESP32 microcontroller, an HC-SR04 ultrasonic distance sensor, an SG90 micro-servo actuator, and indicator peripherals. The device dispenses portion-controlled meals using an autonomous internal hardware clock, communicates telemetry over home Wi-Fi via MQTT, and enforces a **3-State Firmware Logic** that actively deters daytime bowl tampering while maintaining zero-disturbance quiet hours during the night.
+
+---
+
+## 🎯 Target Audience
+
+* **Pet Owners:** Demanding dependable, automated portion dispensing without recurring subscription fees.
+* **Veterinary Clinicians:** Requiring accurate, verifiable compliance logs for animals placed on prescription medical diets.
+* **Entry-Level IT Students & Technicians:** Studying how physical sensors collect analog/acoustic phenomena, execute deterministic edge logic, and stream telemetry to cloud message brokers.
+
+---
+
+## 🏗️ System Architecture & Data Pipeline
+
+The system adheres to the core IoT paradigm: **Sense**, **Decide**, and **Act**.
+
+```mermaid
+flowchart TD
+    subgraph Physical [Physical Environment]
+        Pet([Pet Approaches Bowl <10cm])
+    end
+
+    subgraph Edge [Edge Hardware Layer - ESP32]
+        Sensor[HC-SR04 Ultrasonic Distance Sensor]
+        MCU{ESP32 Logic Controller}
+        Servo[SG90 Servo Motor: Gate Actuator]
+        Buzzer[Piezo Buzzer: Audio Deterrent]
+        LED[Status LEDs: Green / Red]
+    end
+
+    subgraph Network [Local & Cloud Network Layer]
+        Router[Local 2.4 GHz Wi-Fi Router]
+        MQTT[Adafruit IO Cloud MQTT Broker]
+    end
+
+    subgraphWindow| Servo
+    MCU -->|Condition 2: Day Raid| Buzzer
+    MCU -->|Condition 2: Day Raid| LED
+    MCU -->|Condition 3: Night Raid| LED
+
+    Servo -->|Dispense 45g Meal| Physical
+
+    MCU -->|Lightweight Telemetry Ping| Router
+    Router -->|TLS / MQTTS Port 8883| MQTT
+
+    MQTT -->|Webhook Trigger| Phone
+    MQTT -->|Live Stream| Dash
